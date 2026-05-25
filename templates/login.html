@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>系统登录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+<div class="login-page">
+    <div class="login-card">
+        <h1>校园网监控管理系统</h1>
+        <p>Campus Network Monitoring Platform</p>
+
+        <form method="post">
+            <input type="text" name="username" placeholder="请输入用户名" required>
+            <input type="password" name="password" placeholder="请输入密码" required>
+            <button type="submit">登录系统</button>
+        </form>
+
+        <div class="link-box">
+            没有账号？
+            <a href="/register">立即注册</a>
+        </div>
+
+        {% if msg %}
+        <div class="error">{{ msg }}</div>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

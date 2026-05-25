@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+}
+
+.login-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.65), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(124, 58, 237, 0.55), transparent 35%),
+        linear-gradient(135deg, #020617, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 430px;
+    padding: 44px;
+    border-radius: 26px;
+    background: rgba(15, 23, 42, 0.76);
+    border: 1px solid rgba(96, 165, 250, 0.32);
+    box-shadow: 0 0 50px rgba(37, 99, 235, 0.35);
+    backdrop-filter: blur(18px);
+    color: #fff;
+}
+
+.login-card h1 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 32px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(96, 165, 250, 0.38);
+    background: rgba(2, 6, 23, 0.78);
+    color: #e5e7eb;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+.login-card button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 26px rgba(59, 130, 246, 0.45);
+}
+
+.link-box {
+    margin-top: 18px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.link-box a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.link-box a:hover {
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+
+.error {
+    margin-top: 18px;
+    text-align: center;
+    color: #f87171;
+}

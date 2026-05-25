@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>校园网监控管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">N</div>
+            <div>
+                <h2>NetMonitor</h2>
+                <p>校园网监控平台</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/dashboard">首页仪表盘</a>
+            <a href="/devices">设备管理</a>
+            <a href="/alerts">告警中心</a>
+            <a href="/history">历史数据</a>
+
+            {% if session.get("role") == "管理员" %}
+            <a href="/tests">系统测试</a>
+            <a href="/collect">模拟采集</a>
+            {% endif %}
+
+            <a href="/logout">退出系统</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>{% block title %}{% endblock %}</h1>
+                <p>Campus Network Operation Monitoring System</p>
+            </div>
+            <div class="user-box">
+                {{ session.get("user") }} / {{ session.get("role") }}
+            </div>
+        </header>
+
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+</div>
+</body>
+</html>

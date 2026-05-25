@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}系统测试{% endblock %}
+
+{% block content %}
+<div class="cards">
+    <div class="card">
+        <span>测试用例总数</span>
+        <strong>{{ total }}</strong>
+    </div>
+    <div class="card">
+        <span>通过数量</span>
+        <strong class="green">{{ passed }}</strong>
+    </div>
+    <div class="card">
+        <span>失败数量</span>
+        <strong class="red">{{ failed }}</strong>
+    </div>
+    <div class="card">
+        <span>测试通过率</span>
+        <strong class="orange">{{ pass_rate }}%</strong>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>测试用例执行结果</h3>
+
+    <table>
+        <thead>
+        <tr>
+            <th>用例编号</th>
+            <th>测试模块</th>
+            <th>测试内容</th>
+            <th>输入数据</th>
+            <th>预期结果</th>
+            <th>实际结果</th>
+            <th>状态</th>
+            <th>测试时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for t in test_cases %}
+        <tr>
+            <td>{{ t.case_no }}</td>
+            <td>{{ t.module }}</td>
+            <td>{{ t.title }}</td>
+            <td>{{ t.input_data }}</td>
+            <td>{{ t.expected_result }}</td>
+            <td>{{ t.actual_result }}</td>
+            <td>
+                {% if t.status == '通过' %}
+                <span class="tag green-bg">通过</span>
+                {% elif t.status == '失败' %}
+                <span class="tag red-bg">失败</span>
+                {% else %}
+                <span class="tag gray-bg">未测试</span>
+                {% endif %}
+            </td>
+            <td>{{ t.test_time }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

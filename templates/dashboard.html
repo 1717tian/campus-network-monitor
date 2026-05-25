@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}首页仪表盘{% endblock %}
+
+{% block content %}
+<div class="cards">
+    <div class="card">
+        <span>设备总数</span>
+        <strong>{{ device_total }}</strong>
+    </div>
+    <div class="card">
+        <span>在线设备</span>
+        <strong class="green">{{ online_total }}</strong>
+    </div>
+    <div class="card">
+        <span>离线设备</span>
+        <strong class="red">{{ offline_total }}</strong>
+    </div>
+    <div class="card">
+        <span>未处理告警</span>
+        <strong class="orange">{{ alert_total }}</strong>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="panel">
+        <h3>资源使用趋势</h3>
+        <div id="resourceChart" class="chart"></div>
+    </div>
+
+    <div class="panel">
+        <h3>网络流量趋势</h3>
+        <div id="bandwidthChart" class="chart"></div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>最新告警</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>设备</th>
+            <th>等级</th>
+            <th>内容</th>
+            <th>状态</th>
+            <th>时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in latest_alerts %}
+        <tr>
+            <td>{{ item.device_name }}</td>
+            <td>{{ item.level }}</td>
+            <td>{{ item.content }}</td>
+            <td>{{ item.status }}</td>
+            <td>{{ item.create_time }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

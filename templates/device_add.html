@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}添加设备{% endblock %}
+
+{% block content %}
+<div class="panel form-panel">
+    <h3>新增监控设备</h3>
+
+    <form method="post" class="form">
+        <label>设备名称</label>
+        <input type="text" name="name" required>
+
+        <label>IP 地址</label>
+        <input type="text" name="ip" required>
+
+        <label>设备类型</label>
+        <select name="type">
+            <option value="交换机">交换机</option>
+            <option value="路由器">路由器</option>
+            <option value="服务器">服务器</option>
+            <option value="防火墙">防火墙</option>
+        </select>
+
+        <label>部署位置</label>
+        <input type="text" name="location">
+
+        <button type="submit">保存设备</button>
+    </form>
+</div>
+{% endblock %}

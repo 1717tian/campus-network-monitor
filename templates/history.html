@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}历史监控数据{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h3>历史采集记录</h3>
+
+    <table>
+        <thead>
+        <tr>
+            <th>设备</th>
+            <th>CPU 使用率</th>
+            <th>内存使用率</th>
+            <th>带宽</th>
+            <th>状态</th>
+            <th>采集时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for h in history_data %}
+        <tr>
+            <td>{{ h.device_name }}</td>
+            <td>{{ h.cpu_usage }}%</td>
+            <td>{{ h.memory_usage }}%</td>
+            <td>{{ h.bandwidth }} Mbps</td>
+            <td>{{ h.status }}</td>
+            <td>{{ h.collect_time }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

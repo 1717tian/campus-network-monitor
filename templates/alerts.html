@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}告警中心{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h3>告警信息列表</h3>
+
+    <table>
+        <thead>
+        <tr>
+            <th>设备</th>
+            <th>IP 地址</th>
+            <th>等级</th>
+            <th>告警内容</th>
+            <th>状态</th>
+            <th>时间</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for a in alerts %}
+        <tr>
+            <td>{{ a.device_name }}</td>
+            <td>{{ a.ip }}</td>
+            <td>{{ a.level }}</td>
+            <td>{{ a.content }}</td>
+            <td>{{ a.status }}</td>
+            <td>{{ a.create_time }}</td>
+            <td>
+                {% if a.status == '未处理' and session.get("role") == "管理员" %}
+                <a class="btn-small" href="/alert/handle/{{ a.id }}">标记已处理</a>
+                {% elif a.status == '已处理' %}
+                已完成
+                {% else %}
+                <span class="muted">无权限</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
